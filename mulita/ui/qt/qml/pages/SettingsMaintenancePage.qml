@@ -40,7 +40,7 @@ ScrollPage {
             kind: "success"
             enabled: !system.busy
             onClicked: dialog.ask({ title: i18n.pack.updateTitle, kind: "success",
-                                    message: i18n.pack.updateBody,
+                                    message: system.updateMessage(),
                                     confirmText: i18n.pack.update, confirmAction: system.update })
         }
         TouchButton {

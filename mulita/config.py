@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 from typing import Sequence
 from mulita.core.binaries import Binaries  # noqa: F401  (se reexporta: `from mulita.config import Binaries`)
 from mulita.core.storage import StoragePaths
+from mulita.version import UPDATE_BRANCH
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,7 +45,7 @@ class AppConfig:
     internal_interface: str = 'eth0'
     internal_connection: str = 'mulita-interna'
     update_remote: str = 'origin'
-    update_branch: str = 'v3.1'
+    update_branch: str = UPDATE_BRANCH
     service_name: str = 'mulita'
     binaries: Binaries = field(default_factory=Binaries)
     sensor: SensorSettings = field(default_factory=SensorSettings)

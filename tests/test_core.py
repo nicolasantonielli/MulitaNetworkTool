@@ -63,8 +63,8 @@ class CommandFactoryTest(unittest.TestCase):
                          ['/bin/speedtest', '--json', '--timeout', '25'])
         self.assertEqual(self.commands.speed_test('192.168.1.20'),
                          ['/bin/speedtest', '--json', '--timeout', '25', '--source', '192.168.1.20'])
-        self.assertEqual(self.commands.update('/repo', 'origin', 'v3.1'),
-                         ['/usr/bin/git', '-C', '/repo', 'pull', 'origin', 'v3.1'])
+        self.assertEqual(self.commands.update('/repo', 'origin', 'staging'),
+                         ['/usr/bin/git', '-C', '/repo', 'pull', 'origin', 'staging'])
         self.assertEqual(self.commands.restart_service('mulita'),
                          ['/usr/bin/systemd-run', '--collect', '--no-block',
                           '/usr/bin/systemctl', 'restart', 'mulita'])

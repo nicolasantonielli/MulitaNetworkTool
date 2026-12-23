@@ -26,7 +26,7 @@ from mulita.presentation.tls import grouped
 from mulita.services.settings import SettingsService
 from mulita.services.wifi import WifiService
 from mulita.ui.qt.bridge.base import BridgeContext, Notifier
-from mulita.ui.qt.bridge.system import I18nController, SettingsController
+from mulita.ui.qt.bridge.system import I18nController, SettingsController, SystemController
 from mulita.ui.qt.bridge.wifi import WifiController
 
 
@@ -43,6 +43,14 @@ class LocalizationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = qt_app()
+
+    def test_update_message_uses_configured_branch_in_both_languages(self):
+        ctx = context(settings('es'))
+        ctx.config = AppConfig(test_mode=True, update_branch='staging')
+        system = SystemController(ctx, None, None)
+        self.assertIn('rama staging', system.updateMessage())
+        ctx.settings.set_language('en')
+        self.assertIn('staging branch', system.updateMessage())
 
     def test_journal_templates_preserve_parameters_in_both_languages(self):
         from string import Formatter

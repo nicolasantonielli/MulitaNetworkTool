@@ -12,6 +12,7 @@ from mulita.core.messages import message
 from mulita.core.errors import CommandFailedError
 from mulita.core.models import CommandResult
 from mulita.core.ports import CommandRunner
+from mulita.version import UPDATE_BRANCH
 
 log = logging.getLogger(__name__)
 
@@ -22,7 +23,7 @@ class MaintenanceService(EventSource):
 
     def __init__(self, runner: CommandRunner, commands: CommandFactory,
                  repository_dir: str, service_name: str,
-                 update_remote: str = 'origin', update_branch: str = 'v3.1', installation_user: str = '',
+                 update_remote: str = 'origin', update_branch: str = UPDATE_BRANCH, installation_user: str = '',
                  before_shutdown: Callable[[], None] | None = None):
         self._runner = runner
         self._commands = commands

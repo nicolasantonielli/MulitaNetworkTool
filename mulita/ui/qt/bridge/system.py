@@ -40,6 +40,10 @@ class SystemController(TaskController):
     def version(self) -> str:
         return __version__
 
+    @pyqtSlot(result=str)
+    def updateMessage(self) -> str:
+        return self._tr('updateBody', branch=self._ctx.config.update_branch)
+
     @pyqtSlot()
     def update(self) -> None:
         self._task(self._maintenance.update,

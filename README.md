@@ -240,11 +240,12 @@ bash run.sh --no-keyboard
 
 ### Updates
 
-For application-only changes, run these commands as the repository owner:
+Mulita 3.2 uses `v3.2` as its working branch and default update branch. For application-only changes, run the following commands as the repository owner.
 
 ```bash
-git switch v3.1
-git pull origin v3.1
+git fetch origin
+git switch v3.2
+git pull origin v3.2
 sudo systemctl restart mulita
 ```
 
